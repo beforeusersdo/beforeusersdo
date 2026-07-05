@@ -1,0 +1,16 @@
+{
+  "name": "@beforeusersdo/server",
+  "version": "0.1.0",
+  "description": "Self-hosted BeforeUsersDo review server.",
+  "type": "module",
+  "main": "index.js",
+  "bin": {
+    "beforeusersdo-server": "bin/beforeusersdo-server.js"
+  },
+  "exports": "./index.js",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=20"
+  }
+}
+

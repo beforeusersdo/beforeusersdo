@@ -1,0 +1,16 @@
+{
+  "name": "@beforeusersdo/core",
+  "version": "0.1.0",
+  "description": "Core review session and report primitives for BeforeUsersDo.",
+  "type": "module",
+  "main": "index.js",
+  "exports": "./index.js",
+  "license": "Apache-2.0",
+  "scripts": {
+    "test": "node --test core.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
+

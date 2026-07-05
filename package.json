@@ -1,0 +1,21 @@
+{
+  "name": "beforeusersdo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Open-source QA review for apps before users find the bugs.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "workspaces": [
+    "packages/*",
+    "examples/*"
+  ],
+  "scripts": {
+    "test": "node --test packages/core/core.test.js",
+    "server": "node packages/server/bin/beforeusersdo-server.js",
+    "smoke": "node packages/server/bin/beforeusersdo-server.js --port 8788"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
+
