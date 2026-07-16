@@ -5,6 +5,7 @@ Thanks for helping improve BeforeUsersDo.
 ## Local Development
 
 ```sh
+npm install
 npm test
 npm run server
 ```
@@ -25,6 +26,7 @@ Good pull requests include:
 
 - a short description of the user-facing behavior
 - tests for core session/report behavior when applicable
-- screenshots or a short recording for widget UI changes
+- desktop and mobile screenshots or a short recording for widget UI changes
 - notes about browser support if capture behavior changes
 
+Widget changes should be checked against both freestyle and checklist sessions. Do not add request-body capture, successful-request capture, analytics, or remote storage without a separate security and product decision.

@@ -8,9 +8,19 @@
     "beforeusersdo-server": "bin/beforeusersdo-server.js"
   },
   "exports": "./index.js",
+  "files": [
+    "index.js",
+    "bin"
+  ],
   "license": "Apache-2.0",
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@beforeusersdo/core": "0.1.0",
+    "@beforeusersdo/widget": "0.1.0"
+  },
   "engines": {
     "node": ">=20"
   }
 }
-

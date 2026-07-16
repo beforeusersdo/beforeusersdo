@@ -10,12 +10,14 @@
     "examples/*"
   ],
   "scripts": {
-    "test": "node --test packages/core/core.test.js",
+    "test": "node --test packages/*/*.test.js",
+    "test:core": "node --test packages/core/*.test.js",
+    "test:server": "node --test packages/server/*.test.js packages/widget/*.test.js",
     "server": "node packages/server/bin/beforeusersdo-server.js",
     "smoke": "node packages/server/bin/beforeusersdo-server.js --port 8788"
   },
   "engines": {
     "node": ">=20"
-  }
+  },
+  "packageManager": "npm@10"
 }
-

@@ -1,20 +1,31 @@
-# Vite Example
+# Vite Integration
 
-This placeholder documents the intended Vite integration path.
-
-For the first public commit, run the static example:
+Run BeforeUsersDo separately from the Vite development server:
 
 ```sh
 npm run server
 ```
 
-Then create a review:
+Create a review whose `target_url` points to Vite, usually `http://localhost:5173`. Put the returned values in a local file that is not committed:
 
-```sh
-curl -s http://localhost:8788/api/reviews \
-  -H "content-type: application/json" \
-  -d '{"title":"Vite preview QA","target_url":"http://localhost:5173","review_type":"freestyle"}'
+```env
+VITE_BEFOREUSERSDO_API=http://127.0.0.1:8788
+VITE_BEFOREUSERSDO_SESSION=bud_...
+VITE_BEFOREUSERSDO_TOKEN=beforeusersdo_review_...
 ```
 
-Inject the returned `widget_script` into your Vite app during development.
+Install the widget package from this workspace (or npm after the first release), then call its browser-safe loader from `src/main.js` during development:
 
+```js
+import { installBeforeUsersDo } from "@beforeusersdo/widget/loader";
+
+if (import.meta.env.DEV) {
+  installBeforeUsersDo({
+    apiBase: import.meta.env.VITE_BEFOREUSERSDO_API,
+    sessionId: import.meta.env.VITE_BEFOREUSERSDO_SESSION,
+    token: import.meta.env.VITE_BEFOREUSERSDO_TOKEN
+  });
+}
+```
+
+Never place these values in a production build.
