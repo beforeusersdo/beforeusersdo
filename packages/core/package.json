@@ -5,7 +5,13 @@
   "type": "module",
   "main": "index.js",
   "exports": "./index.js",
+  "files": [
+    "index.js"
+  ],
   "license": "Apache-2.0",
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "test": "node --test core.test.js"
   },
@@ -13,4 +19,3 @@
     "node": ">=20"
   }
 }
-

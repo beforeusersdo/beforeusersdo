@@ -1,22 +1,31 @@
-# Next.js Example
+# Next.js App Router Integration
 
-This placeholder documents the intended Next.js integration path.
+Run the BeforeUsersDo server, then create a review whose `target_url` points to the Next.js preview.
 
-For app-router projects, inject the BeforeUsersDo widget script in a development-only client component after creating a review session.
+Store the returned credentials in `.env.local`:
 
-The self-hosted server must be running:
-
-```sh
-npm run server
+```env
+NEXT_PUBLIC_BEFOREUSERSDO_API=http://127.0.0.1:8788
+NEXT_PUBLIC_BEFOREUSERSDO_SESSION=bud_...
+NEXT_PUBLIC_BEFOREUSERSDO_TOKEN=beforeusersdo_review_...
+NEXT_PUBLIC_BEFOREUSERSDO_ENABLED=true
 ```
 
-Create a review:
+Render `BeforeUsersDoScript` from the root layout in development or preview environments. The component returns `null` unless `NEXT_PUBLIC_BEFOREUSERSDO_ENABLED` is exactly `true`.
 
-```sh
-curl -s http://localhost:8788/api/reviews \
-  -H "content-type: application/json" \
-  -d '{"title":"Next preview QA","target_url":"http://localhost:3000","review_type":"checklist","items":[{"title":"Sign up"},{"title":"Open dashboard"}]}'
+```jsx
+import { BeforeUsersDoScript } from "../examples/next/BeforeUsersDoScript";
+
+export default function RootLayout({ children }) {
+  return (
+    <html lang="en">
+      <body>
+        {children}
+        <BeforeUsersDoScript />
+      </body>
+    </html>
+  );
+}
 ```
 
-Use the returned `widget_script` only in preview or development builds.
-
+Public Next.js variables are included in the browser bundle. Use only short-lived preview review tokens and never deploy them to a public production build.

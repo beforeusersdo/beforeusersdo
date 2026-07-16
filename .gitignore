@@ -4,10 +4,12 @@ dist/
 .next/
 .vite/
 .beforeusersdo/
+.beforeusersdo-*/
+.playwright-cli/
+output/playwright/
 .env
 .env.*
 !.env.example
 coverage/
 *.log
 .DS_Store
-

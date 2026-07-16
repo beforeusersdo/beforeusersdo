@@ -4,10 +4,21 @@
   "description": "Embeddable BeforeUsersDo review widget.",
   "type": "module",
   "main": "index.js",
-  "exports": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./browser.js": "./browser.js",
+    "./loader": "./loader.js"
+  },
+  "files": [
+    "index.js",
+    "browser.js",
+    "loader.js"
+  ],
   "license": "Apache-2.0",
+  "publishConfig": {
+    "access": "public"
+  },
   "engines": {
     "node": ">=20"
   }
 }
-
